@@ -54,7 +54,7 @@ Measured on this production build with a slowed connection (1.6 Mbit/s, 150 ms) 
 
 ## Put it online
 
-Any host that runs Next.js will do. On Vercel, import the repository and deploy it: there are no keys or databases. Set `SITE_URL` if the site gets its own domain. The form uses a server function, so a host that only serves static files is not enough.
+Any host that runs Next.js will do. On Vercel, import the repository and deploy it: there are no keys or databases. The live site is https://vellan.nishantdev.online, and `SITE_URL` holds that address. The form uses a server function, so a host that only serves static files is not enough.
 
 ## Known limits
 
