@@ -1,66 +1,42 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import type { Metadata, Viewport } from "next";
+import { Belleza, Ysabeau_Office } from "next/font/google";
+import Link from "next/link";
+import { SiteNav } from "@/components/site-nav";
+import { DESCRIPTION, MAKER, NAME, SITE_URL, TITLE } from "@/content/site";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
+const display = Belleza({ variable: "--font-belleza", subsets: ["latin"], weight: "400" });
+const text = Ysabeau_Office({ variable: "--font-ysabeau", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://studiovellan.example.com"),
-  title: {
-    default: "Studio Vellan — Interior Architecture & Material Direction",
-    template: "%s | Studio Vellan",
-  },
-  description:
-    "Concept interior architecture and spatial design studio. Calm, material-led residences and hospitality spaces shaped around daylight and daily ritual.",
-  openGraph: {
-    title: "Studio Vellan — Interior Architecture & Material Direction",
-    description:
-      "Calm, material-led residences and hospitality spaces shaped around daylight and daily ritual.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Studio Vellan — Interior Architecture & Material Direction",
-    description:
-      "Calm, material-led residences and hospitality spaces shaped around daylight and daily ritual.",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${NAME}` },
+  description: DESCRIPTION,
+  openGraph: { siteName: NAME, type: "website", locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
 };
+export const viewport: Viewport = { themeColor: "#e9eae3" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-limewash text-ink selection:bg-clay/30 selection:text-ink">
-        <a href="#main-content" className="skip-link visually-hidden">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+    <html lang="en-GB" className={`${display.variable} ${text.variable}`}>
+      <body>
+        <a href="#content" className="skip">Skip to the content</a>
+        <header className="site-head wrap">
+          <Link href="/" className="wordmark">{NAME}</Link>
+          <SiteNav label="Main" />
+        </header>
+        <main id="content" tabIndex={-1}>{children}</main>
+        <footer className="site-foot">
+          <div className="wrap">
+            <p className="foot-ask"><Link href="/enquiry">Tell us about your rooms</Link></p>
+            <div className="foot-end">
+              <p><strong>Concept project.</strong> {NAME} is an invented studio. Its projects were never built, and its photos were generated.</p>
+              <p>Website by <a href={MAKER.href}>{MAKER.name}</a></p>
+              <SiteNav label="Footer" />
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );

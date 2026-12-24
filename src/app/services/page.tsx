@@ -1,99 +1,31 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Services and process",
-  description:
-    "How Studio Vellan works from initial spatial study through joinery drawings and site completion.",
+  title: "Services",
+  description: "How a project runs at Studio Vellan, from measuring the rooms to moving in, and what you get at each step.",
+  alternates: { canonical: "/services" },
 };
 
-const STAGES = [
-  {
-    step: "Stage 01",
-    title: "Spatial study and light audit",
-    duration: "Weeks 1–3",
-    description:
-      "Measured survey, daylight mapping, and three schematic plan options that test circulation, storage consolidation, and structural openings.",
-  },
-  {
-    step: "Stage 02",
-    title: "Material tray and joinery direction",
-    duration: "Weeks 4–8",
-    description:
-      "Physical sample boards of limewash, timber stains, stone cuts, and hardware paired with elevations for every built-in piece.",
-  },
-  {
-    step: "Stage 03",
-    title: "Technical drawings and tender",
-    duration: "Weeks 9–14",
-    description:
-      "Full lighting, electrical, plumbing, and millwork packages ready for specialist joiners and general contractors to price accurately.",
-  },
-  {
-    step: "Stage 04",
-    title: "Site observation and dressing",
-    duration: "Construction",
-    description:
-      "Regular site visits to check plaster texture, stone joints, and shadow gaps, followed by loose furniture and textile placement.",
-  },
+const STEPS = [
+  { name: "Measure, and watch the light", when: "Weeks 1 to 3", text: "We measure every room, and come back at three times of day to see where the sun falls.", get: "A measured plan, and notes on the light in every room" },
+  { name: "Fill the tray", when: "Weeks 4 to 8", text: "We bring samples and leave them in your rooms for a week. Whatever still looks right stays on the tray.", get: "Your sample tray, and three layouts to choose from" },
+  { name: "Draw it for the builders", when: "Weeks 9 to 14", text: "Light, power, water and joinery, drawn so clearly that two builders would price the same job.", get: "Drawings of the rooms and every fitted piece, and a list of materials with quantities" },
+  { name: "See it built", when: "Until you move in", text: "We visit every week and check the plaster by daylight. The furniture comes last.", get: "Notes from every visit, and a care sheet for each material" },
 ];
 
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-[1360px] px-5 py-12 md:px-10 md:py-16">
-      <header className="border-b border-hairline pb-14">
-        <p className="font-display text-lg italic text-olive-text">
-          Services and process
-        </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] font-normal text-ink sm:text-5xl">
-          From first floor plan to the final limewash coat.
-        </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted">
-          We take on full interior architecture commissions where spatial
-          reorganization and custom joinery work together.
-        </p>
-      </header>
-
-      <section className="divide-y divide-hairline border-b border-hairline">
-        {STAGES.map((stage) => (
-          <div
-            key={stage.step}
-            className="grid gap-6 py-10 md:grid-cols-12 md:items-baseline"
-          >
-            <div className="md:col-span-3">
-              <p className="text-sm text-olive-text">{stage.step}</p>
-              <p className="mt-1 text-xs text-ink-muted">{stage.duration}</p>
-            </div>
-            <div className="md:col-span-4">
-              <h2 className="font-display text-2xl text-ink md:text-3xl">
-                {stage.title}
-              </h2>
-            </div>
-            <div className="md:col-span-5">
-              <p className="text-sm leading-relaxed text-ink-muted">
-                {stage.description}
-              </p>
-            </div>
-          </div>
+    <div className="page wrap">
+      <h1 className="display">From the first measurement to the last cushion.</h1>
+      <p className="lead">We take on homes, small cafés and the odd library: the layout, the fitted furniture and every surface. We don&rsquo;t do furniture shopping on its own.</p>
+      <ol className="steps">
+        {STEPS.map(({ name, when, text, get }) => (
+          <li key={name}>
+            <h2 className="title">{name}</h2>
+            <div><p className="steps-when">{when}</p><p>{text}</p><p><strong>You get:</strong> {get[0].toLowerCase() + get.slice(1)}.</p></div>
+          </li>
         ))}
-      </section>
-
-      <section className="mt-14 flex flex-wrap items-center justify-between gap-6 border border-hairline bg-plaster/40 p-8">
-        <div>
-          <h2 className="font-display text-2xl text-ink md:text-3xl">
-            Planning a renovation or hospitality space?
-          </h2>
-          <p className="mt-2 text-sm text-ink-muted">
-            Share your floor area, location, and rough timeline in a short note.
-          </p>
-        </div>
-        <Link
-          href="/enquiry"
-          className="inline-flex min-h-11 items-center border border-ink bg-ink px-6 py-3 text-sm font-medium text-limewash transition-colors hover:border-olive-text hover:bg-olive-text"
-        >
-          Send a project enquiry
-        </Link>
-      </section>
+      </ol>
     </div>
   );
 }
