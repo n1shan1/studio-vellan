@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-limewash: #f4f1ea;
+  --bg-plaster: #eae5db;
+  --bg-stone: #e0d9cc;
+  --ink-primary: #181816;
+  --ink-secondary: #5c5a52;
+  --accent-olive: #5d6352;
+  --accent-olive-text: #464c3d;
+  --accent-clay: #b88b74;
+  --accent-clay-text: #8c5a42;
+  --rule-hairline: #d4cdc0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-limewash: var(--bg-limewash);
+  --color-plaster: var(--bg-plaster);
+  --color-stone: var(--bg-stone);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-secondary);
+  --color-olive: var(--accent-olive);
+  --color-olive-text: var(--accent-olive-text);
+  --color-clay: var(--accent-clay);
+  --color-clay-text: var(--accent-clay-text);
+  --color-hairline: var(--rule-hairline);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg-limewash);
+  color: var(--ink-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-limewash);
+  color: var(--ink-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden utility: keeps element in accessibility tree while allowing focusable skip links to appear */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-olive-text);
+  outline-offset: 3px;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 60;
+  background-color: var(--ink-primary);
+  color: var(--bg-limewash);
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Cross-document view transitions (progressive enhancement) */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Subtle interactive image breathing on hover */
+.editorial-image-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.group:hover .editorial-image-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.018);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Driven Animations (Compositor-only, Feature-detected, Reduced-motion safe)
+   -------------------------------------------------------------------------- */
+
+/* 1. Hairline reading progress bar along the sticky header */
+.scroll-progress-bar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes studio-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      display: block;
+      transform-origin: 0 50%;
+      animation: studio-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* 2. Architectural aperture reveal on scroll entry */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes aperture-reveal {
+      entry 0% {
+        clip-path: inset(8% 0% 0% 0%);
+        opacity: 0.65;
+      }
+      entry 100% {
+        clip-path: inset(0% 0% 0% 0%);
+        opacity: 1;
+      }
+    }
+
+    @keyframes image-settle {
+      entry 0% {
+        transform: scale(1.05);
+      }
+      entry 100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes offset-drift {
+      cover 0% {
+        transform: translateY(20px);
+      }
+      cover 100% {
+        transform: translateY(-20px);
+      }
+    }
+
+    @keyframes swatch-settle {
+      entry 0% {
+        opacity: 0.45;
+        transform: translateY(12px);
+      }
+      entry 100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-aperture {
+      animation: aperture-reveal auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 45%;
+    }
+
+    .scroll-aperture-img {
+      animation: image-settle auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 55%;
+    }
+
+    .scroll-drift {
+      animation: offset-drift auto linear both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scroll-swatch {
+      animation: swatch-settle auto cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 38%;
+    }
+  }
 }

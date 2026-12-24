@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Studio Vellan — Interior Designer Website (Concept Project)
 
-## Getting Started
+A calm, image-led interior architecture portfolio built with Next.js (App Router), strict TypeScript, Tailwind CSS, Zod, and pure CSS scroll-driven animations.
 
-First, run the development server:
+> **Concept Notice:** Studio Vellan is a fictional concept studio. Every project story uses generated architectural imagery and simulated enquiry submission (no real emails are sent). Note that real practices named *Velan Spaces* and *Velan Design Studio* exist; rename before any real-world publication.
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Check
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm test
+npm run build
+npm start
+```
 
-## Learn More
+## Demo Steps
 
-To learn more about Next.js, take a look at the following resources:
+1. **Home (`/`)**: Editorial spread hero pairing display typography (`Cormorant Garamond`) with the lead living-room study, followed by four selected works in an asymmetric grid with scroll-driven aperture reveals and depth drift.
+2. **Project Index (`/projects`)**: Switch between **Image view** and **List view** (uses `document.startViewTransition()` when supported and `prefers-reduced-motion: no-preference`).
+3. **Project Stories (`/projects/compact-city-apartment`, `/projects/coastal-house`, `/projects/small-cafe`)**: Each story follows a 7-part structure: opening image + 3 facts, brief, main design decision, room-by-room captions paired with tactile material swatches, consolidated material palette, schematic SVG floor plan, and next-project link.
+4. **Studio (`/studio`) & Services (`/services`)**: Practice ethos and 4-stage architectural process.
+5. **Enquiry (`/enquiry`)**: Zod-validated enquiry form with accessible error states and simulated concept confirmation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Decisions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Pure CSS Scroll-Driven Animations**: Uses `animation-timeline: scroll()` and `animation-timeline: view()` on compositor-only properties (`transform`, `opacity`, `clip-path`), gated behind `@media (prefers-reduced-motion: no-preference)` and `@supports` so unsupported browsers and reduced-motion users see crisp static layouts with zero JS overhead.
+- **Typography & Palette**: Limewash white (`#F4F1EA`), near-black (`#181816`), olive (`#5D6352` / `#464C3D`), and muted clay (`#B88B74` / `#8C5A42`) with `Cormorant Garamond` display and `Plus Jakarta Sans` body text.
+- **Hosting**: Compatible with any Node.js or static-capable Next.js host (such as Vercel or Cloudflare Pages).
 
-## Deploy on Vercel
+## Known Limits
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No backend database or real email delivery; `/enquiry` validates with Zod and displays a simulated confirmation.
+- `next.config.ts` sets `experimental.turbopackPluginRuntimeStrategy: "forceWorkerThreads"` for sandboxed build compatibility.
+- Cross-document `@view-transition` and CSS `animation-timeline: view()` animate in Chromium/Safari browsers that support them and gracefully fall back to static states elsewhere.
